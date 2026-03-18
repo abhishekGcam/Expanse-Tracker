@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <h1>Expense Tracker</h1>
+  <p>JavaScript ES6 Minor Project &nbsp;|&nbsp; TMSL ECS</p>
+</header>
+
+<div class="container">
+
+  <!-- Summary Cards -->
+  <div class="summary-boxes">
+    <div class="summary-box green">
+      <div class="num" id="totalIncome">&#8377;0</div>
+      <div class="label">Total Income</div>
+    </div>
+    <div class="summary-box red">
+      <div class="num" id="totalExpense">&#8377;0</div>
+      <div class="label">Total Expense</div>
+    </div>
+    <div class="summary-box blue">
+      <div class="num" id="balance">&#8377;0</div>
+      <div class="label">Balance</div>
+    </div>
+    <div class="summary-box gray">
+      <div class="num" id="totalRecords">0</div>
+      <div class="label">Total Records</div>
+    </div>
+  </div>
+
+  <!-- Add Expense Form -->
+  <div class="card">
+    <h2>Add New Record</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="description">Description</label>
+        <input type="text" id="description" placeholder="e.g. Bought groceries" />
+      </div>
+      <div class="form-group">
+        <label for="amount">Amount (&#8377;)</label>
+        <input type="number" id="amount" placeholder="e.g. 500" min="1" />
+      </div>
+      <div class="form-group">
+        <label for="category">Category</label>
+        <select id="category">
+          <option value="">-- Select Category --</option>
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Education">Education</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Health">Health</option>
+          <option value="Entertainment">Entertainment</option>
+          <option value="Income">Income</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="type">Type</label>
+        <select id="type">
+          <option value="Expense">Expense</option>
+          <option value="Income">Income</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="date">Date</label>
+        <input type="date" id="date" />
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="addRecord()">Add Record</button>
+      <button class="btn-secondary" onclick="clearForm()">Clear</button>
+    </div>
+    <div class="msg" id="formMsg"></div>
+  </div>
+
+  <!-- Filter + Records Table -->
+  <div class="card">
+    <h2>All Records</h2>
+    <div class="filter-bar">
+      <input type="text" id="searchInput" placeholder="Search by description..." oninput="applyFilters()" />
+      <select id="filterCategory" onchange="applyFilters()">
+        <option value="">All Categories</option>
+        <option value="Food">Food</option>
+        <option value="Transport">Transport</option>
+        <option value="Education">Education</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Health">Health</option>
+        <option value="Entertainment">Entertainment</option>
+        <option value="Income">Income</option>
+        <option value="Other">Other</option>
+      </select>
+      <select id="filterType" onchange="applyFilters()">
+        <option value="">All Types</option>
+        <option value="Income">Income</option>
+        <option value="Expense">Expense</option>
+      </select>
+      <button class="btn-secondary" onclick="clearFilters()">Reset</button>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="expenseTable">
+          <tr><td colspan="7" class="no-data">No records found.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  &copy; 2025 Expense Tracker &mdash; TMSL ECS Minor Project
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
